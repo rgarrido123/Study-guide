@@ -1,0 +1,327 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Planner · June 8–28</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap');
+
+  :root{
+    --paper:#f6f1e7;
+    --paper-2:#fbf7ef;
+    --ink:#2b2a26;
+    --ink-soft:#6f6a5f;
+    --line:#e3dac8;
+    --stats:#3f7d6e;      /* statistics - teal/green */
+    --stats-bg:#e4efe9;
+    --precalc:#3b5a92;    /* precalc - indigo */
+    --precalc-bg:#e6ebf4;
+    --acct:#b4632b;       /* managerial accounting - terracotta */
+    --acct-bg:#f4e6da;
+    --exam:#9b2c2c;       /* exam / final - crimson */
+    --exam-bg:#f5e0df;
+    --done:#a39c8c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Hanken Grotesk',system-ui,sans-serif;
+    background:
+      radial-gradient(circle at 20% -10%, #fbf6ec 0%, transparent 55%),
+      var(--paper);
+    color:var(--ink);
+    line-height:1.5;
+    padding:32px 18px 80px;
+  }
+  .wrap{max-width:760px;margin:0 auto}
+
+  header{margin-bottom:26px}
+  .eyebrow{
+    font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--ink-soft);font-weight:600;margin-bottom:8px;
+  }
+  h1{
+    font-family:'Fraunces',Georgia,serif;
+    font-weight:600;font-size:clamp(30px,7vw,46px);
+    line-height:1.02;letter-spacing:-.01em;
+  }
+  h1 em{font-style:italic;color:var(--acct)}
+  .sub{margin-top:10px;color:var(--ink-soft);font-size:15px;max-width:58ch}
+
+  /* finals timeline */
+  .finals{
+    display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 6px;
+  }
+  .final-pill{
+    flex:1 1 180px;border:1px solid var(--line);border-radius:14px;
+    background:var(--paper-2);padding:12px 14px;position:relative;overflow:hidden;
+  }
+  .final-pill::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px}
+  .final-pill.fa::before{background:var(--acct)}
+  .final-pill.fs::before{background:var(--stats)}
+  .final-pill.fp::before{background:var(--precalc)}
+  .final-pill.priority{background:var(--precalc-bg);border-color:var(--precalc)}
+  .final-pill .star{position:absolute;top:9px;right:11px;font-size:11px;font-weight:700;color:var(--precalc);letter-spacing:.06em}
+  .final-pill .ttl{font-size:13px;font-weight:600}
+  .final-pill .dt{font-family:'Fraunces',serif;font-size:20px;font-weight:600;margin-top:2px}
+  .final-pill .tag{font-size:11px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.1em}
+
+  /* progress */
+  .progress-box{margin:24px 0 8px;display:flex;align-items:center;gap:14px}
+  .bar{flex:1;height:9px;background:var(--line);border-radius:99px;overflow:hidden}
+  .bar > span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acct),var(--stats));transition:width .4s ease;border-radius:99px}
+  .pct{font-family:'Fraunces',serif;font-weight:600;font-size:15px;min-width:46px;text-align:right}
+
+  /* legend */
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0 30px;font-size:12.5px;color:var(--ink-soft)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:11px;height:11px;border-radius:50%}
+  .dot.s{background:var(--stats)} .dot.p{background:var(--precalc)}
+  .dot.a{background:var(--acct)} .dot.e{background:var(--exam)}
+
+  /* week */
+  .week{margin-bottom:34px}
+  .week-head{
+    font-family:'Fraunces',serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink-soft);font-weight:600;
+    padding-bottom:8px;border-bottom:1.5px solid var(--ink);margin-bottom:16px;
+    display:flex;justify-content:space-between;align-items:baseline;
+  }
+  .week-head .rng{font-family:'Hanken Grotesk',sans-serif;letter-spacing:0;text-transform:none;font-size:13px}
+
+  /* day card */
+  .day{
+    background:var(--paper-2);border:1px solid var(--line);border-radius:16px;
+    padding:16px 16px 12px;margin-bottom:12px;
+  }
+  .day.exam{border-color:var(--exam);box-shadow:0 0 0 1px var(--exam) inset}
+  .day-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+  .date{font-family:'Fraunces',serif;font-weight:600;font-size:19px;letter-spacing:-.01em}
+  .dow{font-size:12px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.12em;font-weight:600}
+  .today-flag{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    background:var(--ink);color:var(--paper);padding:2px 8px;border-radius:99px}
+
+  .badges{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+  .badge{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:8px;display:inline-flex;gap:5px;align-items:center}
+  .badge.s{background:var(--stats-bg);color:var(--stats)}
+  .badge.p{background:var(--precalc-bg);color:var(--precalc)}
+  .badge.a{background:var(--acct-bg);color:var(--acct)}
+  .badge.e{background:var(--exam-bg);color:var(--exam)}
+  .badge .b-k{opacity:.7;font-weight:700}
+
+  .rest{font-size:12.5px;color:var(--ink-soft);font-style:italic;margin-top:2px}
+
+  /* tasks */
+  ul.tasks{list-style:none;margin-top:4px}
+  ul.tasks li{display:flex;gap:11px;align-items:flex-start;padding:7px 0;border-top:1px dashed var(--line)}
+  ul.tasks li:first-child{border-top:none}
+  .cbx{
+    appearance:none;-webkit-appearance:none;flex:0 0 auto;
+    width:19px;height:19px;border:1.8px solid var(--ink-soft);border-radius:6px;
+    margin-top:2px;cursor:pointer;position:relative;transition:.15s;background:transparent;
+  }
+  .cbx:checked{background:var(--stats);border-color:var(--stats)}
+  .cbx:checked::after{content:"";position:absolute;left:5px;top:1.5px;width:5px;height:10px;border:solid var(--paper);border-width:0 2.2px 2.2px 0;transform:rotate(45deg)}
+  .t-body{flex:1;font-size:14.2px}
+  .t-body .crs{font-weight:600}
+  .t-body .crs.s{color:var(--stats)} .t-body .crs.p{color:var(--precalc)} .t-body .crs.a{color:var(--acct)}
+  .t-time{font-size:11.5px;color:var(--ink-soft);white-space:nowrap;margin-top:3px}
+  li.checked .t-body{color:var(--done);text-decoration:line-through;text-decoration-color:var(--done)}
+
+  .note{font-size:13px;color:var(--ink-soft);background:var(--paper-2);border:1px dashed var(--line);
+    border-radius:12px;padding:13px 15px;margin-top:24px;line-height:1.55}
+  .note b{color:var(--ink)}
+  footer{margin-top:30px;text-align:center;font-size:12px;color:var(--ink-soft)}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">3-Week Study Plan · Rafaella</div>
+    <h1>The road to <em>finals</em>.</h1>
+    <p class="sub">June 8 → 28. <b>Precalc is the priority</b> — it's your heaviest, most cumulative course and its final is last, so it gets the most time and shows up every day. Accounting is a lighter, confident review (you've got this), and Stats sits in the middle. Tap a box when something's done.</p>
+
+    <div class="finals">
+      <div class="final-pill fa"><div class="tag">Final · 1st up</div><div class="ttl">Managerial Acct</div><div class="dt">Wed Jun 24</div></div>
+      <div class="final-pill fs"><div class="tag">Final · 2nd</div><div class="ttl">Statistics</div><div class="dt">Tue Jun 30</div></div>
+      <div class="final-pill fp priority"><span class="star">★ PRIORITY</span><div class="tag">Final · 3rd</div><div class="ttl">Precalc / Trig</div><div class="dt">Fri Jul 3</div></div>
+    </div>
+
+    <div class="progress-box">
+      <div class="bar"><span id="barFill"></span></div>
+      <div class="pct" id="pctTxt">0%</div>
+    </div>
+
+    <div class="legend">
+      <span><i class="dot s"></i>Statistics</span>
+      <span><i class="dot p"></i>Precalc/Trig</span>
+      <span><i class="dot a"></i>Managerial Acct</span>
+      <span><i class="dot e"></i>Exam / due</span>
+    </div>
+  </header>
+
+  <div id="schedule"></div>
+
+  <div class="note">
+    <b>How to use this:</b> times are suggestions, not orders — shift blocks to fit your day, and the rest days are real, keep them. <b>Precalc leads every day</b> through a "running review" so the cumulative final on Jul 3 never piles up at the end. Accounting is deliberately light — a confidence pass plus a focused push the two days before the Jun 24 final, since you're already doing well there. Stats holds a steady middle lane.
+  </div>
+
+  <footer>Built from your STA 2023, MAC 2147 &amp; ACG 3073 syllabi · progress saves automatically</footer>
+</div>
+
+<script>
+const data = [
+ {week:"Week 1", range:"Jun 8 – 14", days:[
+   {date:"Mon · Jun 8", dow:"Monday", today:true, badges:[["p","Precalc class 1:50pm"],["p","Conics + parametric (7.2–7.4)"]], tasks:[
+     {c:"p",t:"Review today's conics notes (ellipse/hyperbola), start HW 12",time:"1.5h"},
+     {c:"p",t:"Running review begins: warm up one tricky earlier topic — trig identities",time:"30m"},
+     {c:"s",t:"Skim Ch. 9 before tomorrow's class",time:"20m"},
+   ]},
+   {date:"Tue · Jun 9", dow:"Tuesday", badges:[["s","Stats class 9am"],["s","Hypothesis tests 7.3 / 7.4 / 7.6"]], tasks:[
+     {c:"p",t:"Continue HW 12 · practice eliminating the parameter",time:"1h"},
+     {c:"s",t:"Add the new tests to your 6-step format — note WHEN to use each",time:"45m"},
+   ]},
+   {date:"Wed · Jun 10", dow:"Wednesday", badges:[["a","Mgmt Acct class 9am"],["a","Topic 6 · Resp. Accounting + BSC"]], tasks:[
+     {c:"p",t:"Quiz 12 prep: conics graphing drills",time:"1h"},
+     {c:"a",t:"Quick summary of Topic 6 (cost/profit/investment centers, ROI, BSC) — light",time:"30m"},
+   ]},
+   {date:"Thu · Jun 11", dow:"Thursday", badges:[], tasks:[
+     {c:"p",t:"Finish & polish HW 12 (due tomorrow) + more Quiz 12 practice",time:"1.5h"},
+     {c:"p",t:"Running review: exponential & logarithmic functions refresher",time:"45m"},
+   ]},
+   {date:"Fri · Jun 12", dow:"Friday", badges:[["p","Precalc class 9am"],["e","Quiz 12 + HW 12 due"]], tasks:[
+     {c:"p",t:"Review the week's conics + parametric",time:"45m"},
+     {c:"s",t:"2–3 two-sample / paired practice problems",time:"30m"},
+   ]},
+   {date:"Sat · Jun 13", dow:"Saturday", rest:"afternoon off — protect it", badges:[["p","Big Precalc review"]], tasks:[
+     {c:"p",t:"Deep review of trig: functions + analytic trig identities (your historically tricky area)",time:"2h"},
+     {c:"s",t:"Build a hypothesis-testing decision tree (1-sample vs 2-sample vs paired vs chi-square)",time:"45m"},
+   ]},
+   {date:"Sun · Jun 14", dow:"Sunday", rest:"lighter day — rest in the evening", badges:[], tasks:[
+     {c:"p",t:"Preview Unit 8 (matrices, 11.1–11.4) + review polar & vectors",time:"1.5h"},
+     {c:"a",t:"Light CVP / high-low refresh — you've got this",time:"30m"},
+   ]},
+ ]},
+ {week:"Week 2", range:"Jun 15 – 21", days:[
+   {date:"Mon · Jun 15", dow:"Monday", badges:[["p","Precalc class 1:50pm"],["p","Matrices & systems (8.1–8.3)"]], tasks:[
+     {c:"p",t:"Review matrix operations + Cramer's Rule, start HW 13",time:"1.5h"},
+     {c:"p",t:"Running review: polynomial & rational functions",time:"30m"},
+   ]},
+   {date:"Tue · Jun 16", dow:"Tuesday", badges:[["s","Stats class 9am"],["s","Correlation & regression (9.1–9.5)"],["e","Quiz 10 + HW 10 due"]], tasks:[
+     {c:"s",t:"Practice correlation, regression line, scatterplots · submit HW 10",time:"1.5h"},
+     {c:"p",t:"Continue HW 13",time:"45m"},
+   ]},
+   {date:"Wed · Jun 17", dow:"Wednesday", badges:[["a","Mgmt Acct class 9am"],["e","Presentation — 6%"]], tasks:[
+     {c:"a",t:"Deliver the presentation 🎤 then a light final-review checklist (confidence pass, not a grind)",time:"45m"},
+     {c:"p",t:"Matrices practice",time:"45m"},
+   ]},
+   {date:"Thu · Jun 18", dow:"Thursday", badges:[], tasks:[
+     {c:"p",t:"Finish HW 13 (due Fri) + solve systems with matrices",time:"1.5h"},
+     {c:"p",t:"Running review: Law of Sines / Cosines applications",time:"45m"},
+   ]},
+   {date:"Fri · Jun 19", dow:"Friday", badges:[["p","Precalc class 9am"],["e","Quiz 13 + HW 13 due"]], tasks:[
+     {c:"p",t:"Review matrices & determinants",time:"1h"},
+     {c:"a",t:"Light review: redo a couple decision-making + costing problems",time:"1h"},
+   ]},
+   {date:"Sat · Jun 20", dow:"Saturday", rest:"break into chunks + rest after", badges:[["p","Big Precalc review"]], tasks:[
+     {c:"p",t:"Consolidate conics + parametric + matrices — work problems, flag weak spots",time:"2h"},
+     {c:"a",t:"One problem from each major topic — quick confidence check (Mgmt final Jun 24)",time:"1h"},
+   ]},
+   {date:"Sun · Jun 21", dow:"Sunday", rest:"evening off", badges:[], tasks:[
+     {c:"a",t:"Efficient Mgmt Acct final prep: formula sheet + weak spots only",time:"1.5h"},
+     {c:"p",t:"Review exp/log + trig",time:"45m"},
+   ]},
+ ]},
+ {week:"Week 3", range:"Jun 22 – 28", days:[
+   {date:"Mon · Jun 22", dow:"Monday", badges:[["p","Precalc class 1:50pm"],["p","Sequences/induction/binomial (9.1–9.5)"],["e","Quiz 14 + HW 14 due"]], tasks:[
+     {c:"p",t:"Do HW 14 — keep it efficient",time:"1h"},
+     {c:"a",t:"Confident Mgmt Acct final review + a timed practice problem (exam in 2 days)",time:"1.5h"},
+   ]},
+   {date:"Tue · Jun 23", dow:"Tuesday", badges:[["s","Stats class 9am"],["s","Review + Post Test"],["e","Quiz 11 + HW 11 due"]], tasks:[
+     {c:"a",t:"Mgmt Acct final prep: final checklist + formulas pass",time:"1.5h"},
+     {c:"p",t:"Light: sequences / induction practice",time:"45m"},
+   ]},
+   {date:"Wed · Jun 24", dow:"Wednesday", exam:true, badges:[["e","Mgmt Acct FINAL — 11%"]], tasks:[
+     {c:"a",t:"Managerial Accounting final ✅ — then breathe",time:""},
+     {c:"p",t:"Kick off focused Precalc final review: start topic checklist, tackle your weakest unit first",time:"1.5h"},
+   ]},
+   {date:"Thu · Jun 25", dow:"Thursday", badges:[["p","Precalc final review on"]], tasks:[
+     {c:"p",t:"Precalc final review: trig + analytic trig (identities, inverse, equations)",time:"2h"},
+     {c:"p",t:"Finish HW 15 (due Fri)",time:"45m"},
+     {c:"s",t:"Light: review newest material (correlation / chi-square)",time:"45m"},
+   ]},
+   {date:"Fri · Jun 26", dow:"Friday", badges:[["p","Precalc class 9am"],["e","Quiz 15 + HW 15 due"]], tasks:[
+     {c:"p",t:"Precalc final review: conics, matrices, sequences",time:"1.5h"},
+     {c:"s",t:"Review confidence intervals + hypothesis testing",time:"1h"},
+   ]},
+   {date:"Sat · Jun 27", dow:"Saturday", rest:"afternoon off", badges:[["p","Big Precalc review"]], tasks:[
+     {c:"p",t:"Full topic sweep — one problem per unit, flag the weak ones",time:"2h"},
+     {c:"s",t:"Hypothesis testing + correlation practice",time:"1.5h"},
+   ]},
+   {date:"Sun · Jun 28", dow:"Sunday", rest:"rest + plan finals week", badges:[], tasks:[
+     {c:"p",t:"Redo flagged weak topics + a timed practice exam",time:"2h"},
+     {c:"s",t:"Practice exam / old quizzes",time:"1h"},
+   ]},
+ ]},
+];
+
+const crsName = {s:"Stats",p:"Precalc",a:"Mgmt Acct"};
+function loadState(){
+  try{
+    const r = localStorage.getItem('planner_jun8_v1');
+    return r ? JSON.parse(r) : {};
+  }catch(e){ return {}; }
+}
+function saveState(state){
+  try{ localStorage.setItem('planner_jun8_v1', JSON.stringify(state)); }catch(e){}
+}
+
+function render(state){
+  const root = document.getElementById('schedule');
+  let html = '';
+  let idx = 0, total = 0, done = 0;
+  data.forEach(w=>{
+    html += `<section class="week"><div class="week-head"><span>${w.week}</span><span class="rng">${w.range}</span></div>`;
+    w.days.forEach(d=>{
+      html += `<div class="day${d.exam?' exam':''}">`;
+      html += `<div class="day-top"><span class="date">${d.date}</span>`;
+      if(d.today) html += `<span class="today-flag">Today</span>`;
+      html += `</div>`;
+      if(d.badges && d.badges.length){
+        html += `<div class="badges">`;
+        d.badges.forEach(b=> html += `<span class="badge ${b[0]}">${b[1]}</span>`);
+        html += `</div>`;
+      }
+      if(d.rest) html += `<div class="rest">☕ ${d.rest}</div>`;
+      html += `<ul class="tasks">`;
+      d.tasks.forEach(t=>{
+        const id = 'k'+(idx++);
+        total++;
+        const checked = state[id] ? 'checked' : '';
+        if(checked) done++;
+        const timeHtml = t.time ? `<div class="t-time">${t.time}</div>` : '';
+        html += `<li class="${checked}"><input type="checkbox" class="cbx" data-id="${id}" ${checked}>
+          <div class="t-body"><span class="crs ${t.c}">${crsName[t.c]}:</span> ${t.t}</div>${timeHtml}</li>`;
+      });
+      html += `</ul></div>`;
+    });
+    html += `</section>`;
+  });
+  root.innerHTML = html;
+  updateProgress(done,total);
+
+  root.querySelectorAll('.cbx').forEach(cb=>{
+    cb.addEventListener('change', async ()=>{
+      const st = await loadState();
+      st[cb.dataset.id] = cb.checked;
+      await saveState(st);
+      cb.closest('li').classList.toggle('checked', cb.checked);
+      let dn=0, tot=0;
+      root.querySelectorAll('.cbx').forEach(x=>{tot++; if(x.checked)dn++;});
+      updateProgress(dn,tot);
+    });
+  });
+}
+function updateProgress(done,total){
+  const pct = total? Math.round(done/total*100):0;
+  document.getElementById('barFill').style.width = pct+'%';
+  document.getElementById('pctTxt').textContent = pct+'%';
+}
+(async()=>{ render(await loadState()); })();
+</script>
